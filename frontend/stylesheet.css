@@ -1,0 +1,264 @@
+:root {
+  --beige-main: #EED9BE;
+  --beige-soft: #f5ead8;
+
+  --cyan-dark: #043C50;
+  --cyan-deep: #022b39;
+
+  --text-dark: #0f1f26;
+  --text-muted: #6b7f87;
+
+  --glass: rgba(255,255,255,0.55);
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* PAGE */
+body {
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background:
+    radial-gradient(circle at top, #ffffff, var(--beige-main));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: var(--text-dark);
+}
+
+/* CONTAINER */
+.container {
+  width: 100%;
+  max-width: 460px;
+  padding: 60px 52px;
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.75),
+      rgba(255,255,255,0.6)
+    );
+
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(4,60,80,0.15);
+
+  box-shadow:
+    0 30px 80px rgba(4,60,80,0.25),
+    inset 0 0 40px rgba(255,255,255,0.6);
+
+  position: relative;
+  overflow: hidden;
+  animation: cardFloat 1.4s ease;
+}
+
+/* AMBIENT LIGHT */
+.container::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(circle at 30% 20%,
+      rgba(4,60,80,0.18),
+      transparent 45%);
+  animation: slowGlow 14s infinite alternate;
+  pointer-events: none;
+}
+
+/* LOGO */
+h1 {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+
+  background: linear-gradient(
+    135deg,
+    var(--cyan-dark),
+    #0b6a86
+  );
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* SUBTITLE */
+.subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  margin-bottom: 44px;
+  text-transform: uppercase;
+}
+
+/* FORM */
+.form-group {
+  margin-bottom: 26px;
+}
+
+label {
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  color: var(--cyan-dark);
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* INPUT */
+input {
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 12px;
+
+  background: rgba(255,255,255,0.8);
+  border: 1px solid rgba(4,60,80,0.25);
+
+  font-size: 1rem;
+  color: var(--text-dark);
+
+  transition: all 0.35s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--cyan-dark);
+  box-shadow: 0 0 0 3px rgba(4,60,80,0.2);
+  background: #fff;
+}
+
+input::placeholder {
+  color: #9aa9af;
+}
+
+/* OPTIONS */
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  margin: 20px 0 34px;
+}
+
+.options a {
+  color: var(--cyan-dark);
+  text-decoration: none;
+}
+
+.options a:hover {
+  text-decoration: underline;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 16px;
+  border-radius: 14px;
+  border: none;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--cyan-dark),
+      #0b6a86
+    );
+
+  color: #fff;
+  font-size: 1.05rem;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+
+  box-shadow:
+    0 18px 45px rgba(4,60,80,0.4);
+
+  transition: all 0.4s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 65px rgba(4,60,80,0.55);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* WELCOME SCREEN */
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle,
+      var(--beige-soft),
+      var(--beige-main));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.7s ease;
+  z-index: 9999;
+}
+
+.welcome-screen.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* TEXT */
+.welcome-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.4rem;
+  background: linear-gradient(
+    135deg,
+    var(--cyan-dark),
+    #0b6a86
+  );
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: fadeUp 1.2s ease forwards;
+}
+
+/* ANIMATIONS */
+@keyframes cardFloat {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slowGlow {
+  from { opacity: 0.45; }
+  to   { opacity: 0.75; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .container {
+    padding: 46px 32px;
+  }
+
+  h1 {
+    font-size: 2.4rem;
+  }
+}

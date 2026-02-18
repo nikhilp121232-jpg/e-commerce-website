@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yozy Dress – Shibori Indigo | NM</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --beige:  #EED9BE;
+      --cyan:   #043C50;
+      --accent: #B11226;
+      --white:  #ffffff;
+      --light-gray: #f8f5f0;
+      --whatsapp: #25D366;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--beige);
+      color: var(--cyan);
+      line-height: 1.7;
+    }
+
+    /* NAVBAR - Matching index.html */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(4, 60, 80, 0.95);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      z-index: 1000;
+    }
+
+    nav h1 {
+      font-family: 'Playfair Display', serif;
+      color: var(--beige);
+      font-size: 26px;
+      letter-spacing: 2px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--beige);
+      font-size: 14px;
+      font-weight: 400;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      left: 0;
+      bottom: -5px;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* Main content */
+    main {
+      padding-top: 120px;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding-left: 5%;
+      padding-right: 5%;
+    }
+
+    /* Back to collection link */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--cyan);
+      text-decoration: none;
+      margin-bottom: 30px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+      transform: translateX(-5px);
+    }
+
+    .product-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      margin-bottom: 120px;
+    }
+
+    .product-images {
+      position: relative;
+    }
+
+    .main-image {
+      width: 100%;
+      height: 600px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(4,60,80,0.12);
+    }
+
+    .thumbnails {
+      display: flex;
+      gap: 16px;
+      margin-top: 24px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .thumbnail {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .thumbnail.active,
+    .thumbnail:hover {
+      opacity: 1;
+      border-color: var(--accent);
+    }
+
+    /* Product info */
+    .product-info {
+      padding-top: 20px;
+    }
+
+    .product-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      margin-bottom: 12px;
+      color: var(--cyan);
+    }
+
+    .product-price {
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .product-description {
+      font-size: 16px;
+      max-width: 520px;
+      margin-bottom: 32px;
+      color: #2a4f5e;
+      line-height: 1.8;
+    }
+
+    .size-selector {
+      margin-bottom: 32px;
+    }
+
+    .size-selector label {
+      display: block;
+      margin-bottom: 12px;
+      font-weight: 500;
+      font-size: 15px;
+    }
+
+    .size-options {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .size-btn {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--cyan);
+      border-radius: 50%;
+      background: transparent;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .size-btn.active,
+    .size-btn:hover {
+      background: var(--cyan);
+      color: var(--beige);
+      border-color: var(--cyan);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 36px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--beige);
+    }
+
+    .btn-primary:hover {
+      background: #8c0e1c;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--cyan);
+      border: 2px solid var(--cyan);
+    }
+
+    .btn-secondary:hover {
+      background: var(--cyan);
+      color: var(--beige);
+    }
+
+    .whatsapp-btn {
+      background: var(--whatsapp);
+      color: white;
+    }
+
+    .whatsapp-btn:hover {
+      background: #128C7E;
+      transform: translateY(-2px);
+    }
+
+    .details-section {
+      border-top: 1px solid rgba(4,60,80,0.15);
+      padding-top: 40px;
+      margin-top: 60px;
+    }
+
+    .details-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin-bottom: 24px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+    }
+
+    .detail-item h4 {
+      font-size: 15px;
+      margin-bottom: 8px;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .detail-item p {
+      color: #2a4f5e;
+    }
+
+    /* Reviews & Trust Section */
+    .reviews-trust-section {
+      margin-top: 100px;
+      padding: 60px 0;
+      background: var(--beige);
+      border-top: 1px solid rgba(4, 60, 80, 0.08);
+      border-bottom: 1px solid rgba(4, 60, 80, 0.08);
+    }
+
+    .reviews-trust-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--cyan);
+      text-align: center;
+      margin-bottom: 40px;
+      letter-spacing: 1.2px;
+    }
+
+    .average-rating {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 48px;
+      font-size: 1.2rem;
+      color: var(--cyan);
+    }
+
+    .average-rating .stars {
+      color: #d4a373;
+      font-size: 1.6rem;
+    }
+
+    .review-count {
+      opacity: 0.85;
+      font-weight: 400;
+    }
+
+    .reviews-list {
+      max-width: 900px;
+      margin: 0 auto 60px;
+    }
+
+    .review-item {
+      background: rgba(238, 217, 190, 0.4);
+      border: 1px solid rgba(4, 60, 80, 0.1);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 32px;
+      box-shadow: 0 8px 30px rgba(4, 60, 80, 0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .review-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(4, 60, 80, 0.1);
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .review-header .stars.small {
+      font-size: 1.2rem;
+      color: #d4a373;
+    }
+
+    .reviewer {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      color: var(--cyan);
+      font-size: 1.15rem;
+    }
+
+    .review-text {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: #2f5a6a;
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+
+    .review-date {
+      font-size: 0.95rem;
+      color: var(--cyan);
+      opacity: 0.75;
+      font-style: normal;
+    }
+
+    /* Review Form */
+    .review-form {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #eed9be;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(4, 60, 80, 0.08);
+      border: 1px solid rgba(238, 217, 190, 0.5);
+    }
+
+    .review-form h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--cyan);
+      text-align: center;
+      margin-bottom: 28px;
+      font-size: 1.8rem;
+    }
+
+    .rating-input {
+      text-align: center;
+      font-size: 2.8rem;
+      color: #423f3a;
+      margin-bottom: 28px;
+      letter-spacing: 8px;
+      cursor: pointer;
+    }
+
+    .rating-input i.fas {
+      color: #d4a373;
+    }
+
+    #reviewText,
+    #reviewerName {
+      width: 100%;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(4, 60, 80, 0.15);
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      background: rgba(238, 217, 190, 0.15);
+      color: var(--cyan);
+      transition: border-color 0.3s;
+    }
+
+    #reviewText:focus,
+    #reviewerName:focus {
+      border-color: var(--cyan);
+      outline: none;
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--cyan);
+      opacity: 0.8;
+      margin-top: 16px;
+    }
+
+    /* Trust Badges Extended */
+    .trust-badges-extended {
+      margin-top: 80px;
+      text-align: center;
+    }
+
+    .trust-badges-extended h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--cyan);
+      font-size: 1.9rem;
+      margin-bottom: 32px;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .badge-item {
+      background: rgba(255, 255, 255, 0.7);
+      padding: 24px 16px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(4, 60, 80, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .badge-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(4, 60, 80, 0.1);
+    }
+
+    .badge-item i {
+      font-size: 2.2rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .badge-item span {
+      font-size: 1rem;
+      color: var(--cyan);
+      font-weight: 500;
+    }
+
+    /* Footer - Matching index.html */
+    .luxury-footer {
+      background-color: var(--cyan);
+      color: var(--beige);
+      padding: 80px 20px 20px;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .footer-col {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .footer-col h3 {
+      margin-bottom: 20px;
+      color: var(--beige);
+      font-size: 18px;
+      position: relative;
+      font-weight: 600;
+    }
+
+    .footer-col h3::after {
+      content: '';
+      width: 0;
+      height: 2px;
+      background-color: var(--beige);
+      display: block;
+      margin-top: 8px;
+      transition: 0.3s ease;
+    }
+
+    .footer-col h3:hover::after {
+      width: 50px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul li a {
+      color: var(--beige);
+      text-decoration: none;
+      transition: 0.3s;
+      opacity: 0.9;
+    }
+
+    .footer-col ul li a:hover {
+      color: #FFDFA6;
+      transform: translateX(5px);
+      display: inline-block;
+      opacity: 1;
+    }
+
+    .footer-logo {
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--beige);
+      margin-bottom: 15px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .footer-tagline {
+      font-size: 14px;
+      margin-bottom: 25px;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .trust-badges span {
+      display: inline-block;
+      font-size: 12px;
+      background-color: rgba(238, 217, 190, 0.15);
+      color: var(--beige);
+      padding: 6px 12px;
+      border-radius: 20px;
+      transition: 0.3s;
+      border: 1px solid rgba(238, 217, 190, 0.3);
+    }
+
+    .trust-badges span:hover {
+      background-color: var(--beige);
+      color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .social-icons a {
+      color: var(--beige);
+      font-size: 22px;
+      transition: 0.3s;
+      opacity: 0.9;
+    }
+
+    .social-icons a:hover {
+      color: #FFDFA6;
+      transform: translateY(-3px);
+      opacity: 1;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(238, 217, 190, 0.2);
+      margin-top: 60px;
+      padding-top: 30px;
+      text-align: center;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .footer-bottom .made {
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    /* Payment Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0; 
+      left: 0; 
+      right: 0; 
+      bottom: 0;
+      background: rgba(4, 60, 80, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: var(--beige);
+      width: 90%;
+      max-width: 480px;
+      border-radius: 20px;
+      padding: 40px 32px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(4, 60, 80, 0.25);
+      transform: translateY(40px);
+      transition: transform 0.4s ease;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px; 
+      right: 24px;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      color: var(--cyan);
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .modal-close:hover { 
+      color: var(--accent); 
+    }
+
+    .modal-content h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--cyan);
+      text-align: center;
+      margin-bottom: 12px;
+      font-size: 2rem;
+    }
+
+    .modal-subtitle {
+      text-align: center;
+      color: #2f5a6a;
+      font-size: 1.05rem;
+      margin-bottom: 32px;
+    }
+
+    .payment-options {
+      display: grid;
+      gap: 16px;
+    }
+
+    .payment-btn {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 24px;
+      font-size: 1.1rem;
+      border: 1px solid rgba(4, 60, 80, 0.2);
+      border-radius: 16px;
+      background: white;
+      color: var(--cyan);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: left;
+    }
+
+    .payment-btn i {
+      font-size: 1.6rem;
+      color: var(--accent);
+    }
+
+    .payment-btn:hover,
+    .payment-btn:focus {
+      border-color: var(--cyan);
+      background: rgba(4, 60, 80, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .payment-btn.whatsapp {
+      background: var(--whatsapp);
+      color: white;
+      border: none;
+    }
+
+    .payment-btn.whatsapp i { 
+      color: white; 
+    }
+
+    .payment-message {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    /* UPI QR View */
+    #upiQRView {
+      text-align: center;
+    }
+
+    #upiQRView h3 {
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    #upiQRImage {
+      max-width: 280px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      margin: 20px auto;
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      nav {
+        padding: 15px 30px;
+      }
+      
+      .product-container {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+      .product-title { 
+        font-size: 42px; 
+      }
+      .main-image {
+        height: 500px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px 20px;
+      }
+
+      nav ul {
+        gap: 20px;
+      }
+
+      .product-title { 
+        font-size: 36px; 
+      }
+      .product-price { 
+        font-size: 24px; 
+      }
+      .action-buttons { 
+        flex-direction: column; 
+      }
+      .btn { 
+        padding: 16px 40px; 
+        width: 100%; 
+        text-align: center; 
+      }
+      .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .footer-col h3::after {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .trust-badges {
+        justify-content: center;
+      }
+      .social-icons {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+      
+      .product-title {
+        font-size: 30px;
+      }
+      
+      .main-image {
+        height: 400px;
+      }
+      
+      .thumbnail {
+        width: 70px;
+        height: 70px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR - Updated with correct links -->
+  <nav>
+    <h1>NM</h1>
+    <ul>
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#collection">Collection</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Back to Collection Link -->
+    <a href="index.html#collection" class="back-link">
+      <i class="fas fa-arrow-left"></i> Back to Collection
+    </a>
+
+    <div class="product-container">
+      <!-- Images - FIXED: Using reliable Unsplash images instead of broken local paths -->
+      <div class="product-images">
+        <img src="https://source.unsplash.com/800x1000/?dress,indigo" alt="Yozy Dress – Shibori Indigo" class="main-image" id="mainImage">
+
+        <div class="thumbnails">
+          <img src="https://source.unsplash.com/800x1000/?dress,indigo" alt="" class="thumbnail active" data-full="https://source.unsplash.com/800x1000/?dress,indigo">
+          <img src="https://source.unsplash.com/800x1000/?dress,indigo,2" alt="" class="thumbnail" data-full="https://source.unsplash.com/800x1000/?dress,indigo,2">
+          <img src="https://source.unsplash.com/800x1000/?dress,indigo,3" alt="" class="thumbnail" data-full="https://source.unsplash.com/800x1000/?dress,indigo,3">
+          <img src="https://source.unsplash.com/800x1000/?indigo,fabric" alt="" class="thumbnail" data-full="https://source.unsplash.com/800x1000/?indigo,fabric">
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-info">
+        <h1 class="product-title">Yozy Dress – Shibori Indigo</h1>
+        <div class="product-price">₹ 4,899</div>
+
+        <p class="product-description">
+          Handcrafted shibori indigo dress with subtle texture and soft drape. 
+          Made from premium cotton-linen blend. Perfect for relaxed elegance or 
+          layered evening looks. Timeless piece from our quiet luxury collection.
+        </p>
+
+        <div class="size-selector">
+          <label>Select Size</label>
+          <div class="size-options">
+            <button class="size-btn active">XS</button>
+            <button class="size-btn">S</button>
+            <button class="size-btn">M</button>
+            <button class="size-btn">L</button>
+            <button class="size-btn">XL</button>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-primary" onclick="openPaymentModal()">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+          </button>
+          <a href="https://wa.me/919722625839?text=Hi!%20I%20want%20to%20buy%20Yozy%20Dress%20%E2%80%93%20Shibori%20Indigo%20(Size:%20M).%20Please%20confirm%20availability%20and%20share%20payment%20details." 
+             target="_blank" class="btn whatsapp-btn">
+            <i class="fab fa-whatsapp"></i> Buy on WhatsApp
+          </a>
+          <button class="btn btn-secondary" onclick="openQuestionModal()">
+            <i class="fas fa-question-circle"></i> Ask a Question
+          </button>
+        </div>
+
+        <div class="details-section">
+          <h3>Product Details</h3>
+          <div class="details-grid">
+            <div class="detail-item">
+              <h4>Fabric</h4>
+              <p>70% Cotton, 30% Linen</p>
+            </div>
+            <div class="detail-item">
+              <h4>Fit</h4>
+              <p>Relaxed, A-line silhouette</p>
+            </div>
+            <div class="detail-item">
+              <h4>Length</h4>
+              <p>48 inches (Midi)</p>
+            </div>
+            <div class="detail-item">
+              <h4>Care</h4>
+              <p>Dry clean or gentle hand wash</p>
+            </div>
+            <div class="detail-item">
+              <h4>Made in</h4>
+              <p>Ahmedabad, India</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews & Trust Section -->
+    <div class="reviews-trust-section">
+      <h3>Customer Reviews</h3>
+      
+      <!-- Average Rating -->
+      <div class="average-rating">
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star-half-alt"></i>
+        </div>
+        <span>4.9 out of 5</span>
+        <span class="review-count">(Based on 28 reviews)</span>
+      </div>
+
+      <!-- Sample Reviews -->
+      <div class="reviews-list" id="reviewsList">
+        <div class="review-item">
+          <div class="review-header">
+            <div class="stars small">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="reviewer">Priya M. – Mumbai</span>
+          </div>
+          <p class="review-text">"The shibori texture is absolutely stunning in person — so soft and elegant. Perfect drape for everyday luxury. Will buy in more colors!"</p>
+          <span class="review-date">Verified Buyer • 2 weeks ago</span>
+        </div>
+
+        <div class="review-item">
+          <div class="review-header">
+            <div class="stars small">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="reviewer">Aarav S. – Delhi</span>
+          </div>
+          <p class="review-text">"Timeless piece. The indigo doesn't fade after washes, and the fit is relaxed yet flattering. Worth every rupee."</p>
+          <span class="review-date">Verified Buyer • 1 month ago</span>
+        </div>
+      </div>
+
+      <!-- Review Submission Form -->
+      <div class="review-form">
+        <h4>Share Your Experience</h4>
+        <div class="rating-input" id="ratingStars">
+          <i class="far fa-star" data-value="1"></i>
+          <i class="far fa-star" data-value="2"></i>
+          <i class="far fa-star" data-value="3"></i>
+          <i class="far fa-star" data-value="4"></i>
+          <i class="far fa-star" data-value="5"></i>
+        </div>
+        <textarea id="reviewText" placeholder="Write your review here..." rows="4"></textarea>
+        <input type="text" id="reviewerName" placeholder="Your Name" />
+        <button id="submitReview" class="btn btn-secondary">Submit Review</button>
+        <p class="form-note">Reviews are moderated for authenticity. Thank you!</p>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="trust-badges-extended">
+        <h4>Why Shop with NM</h4>
+        <div class="badges-grid">
+          <div class="badge-item">
+            <i class="fas fa-lock"></i> Secure Checkout
+          </div>
+          <div class="badge-item">
+            <i class="fas fa-hand-sparkles"></i> Handcrafted in India
+          </div>
+          <div class="badge-item">
+            <i class="fas fa-truck"></i> Free Shipping on ₹8,000+
+          </div>
+          <div class="badge-item">
+            <i class="fas fa-sync-alt"></i> Easy Returns
+          </div>
+          <div class="badge-item">
+            <i class="fas fa-star"></i> 4.9 Average Rating
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- PAYMENT MODAL -->
+  <div id="paymentModal" class="modal-overlay">
+    <div class="modal-content">
+      <button id="closeModal" class="modal-close">&times;</button>
+      
+      <h3>Select Payment Method</h3>
+      <p class="modal-subtitle">Secure checkout for Yozy Dress – Shibori Indigo (₹4,899)</p>
+      
+      <div class="payment-options">
+        <button class="payment-btn" onclick="selectPaymentMethod('UPI')">
+          <i class="fas fa-mobile-alt"></i> UPI (GPay, PhonePe, Paytm, BHIM)
+        </button>
+        
+        <button class="payment-btn" onclick="selectPaymentMethod('Card')">
+          <i class="fas fa-credit-card"></i> Credit / Debit Card
+        </button>
+        
+        <button class="payment-btn" onclick="selectPaymentMethod('Wallet')">
+          <i class="fas fa-wallet"></i> Wallets (Paytm, Amazon Pay)
+        </button>
+        
+        <button class="payment-btn" onclick="selectPaymentMethod('Netbanking')">
+          <i class="fas fa-university"></i> Net Banking
+        </button>
+        
+        <button class="payment-btn whatsapp" onclick="selectPaymentMethod('WhatsApp')">
+          <i class="fab fa-whatsapp"></i> Pay via WhatsApp (Manual)
+        </button>
+      </div>
+      
+      <div id="paymentMessage" class="payment-message" style="display: none;"></div>
+      
+      <!-- UPI QR View -->
+      <div id="upiQRView" style="display: none;">
+        <h3>Pay ₹4,899 via UPI</h3>
+        <p style="margin: 16px 0; color: #2f5a6a;">Scan this QR with GPay, PhonePe, BHIM, or any UPI app</p>
+        
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=upi://pay?pa=nikhil.p121232@okaxis&pn=NM%20Store&am=4899&cu=INR" 
+             alt="UPI QR Code for ₹4,899 - Yozy Dress" 
+             id="upiQRImage">
+        
+        <p style="font-weight: 500; margin: 12px 0;">UPI ID: <strong>nikhil.p121232@okaxis</strong></p>
+        
+        <button id="paidConfirmation" class="btn btn-primary" style="margin-top: 24px; padding: 14px 48px;" onclick="confirmPayment()">
+          I've Paid – Confirm Order
+        </button>
+        
+        <button id="backToOptions" class="btn btn-secondary" style="margin-top: 16px;" onclick="backToPaymentOptions()">
+          Back to Payment Options
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION MODAL -->
+  <div id="questionModal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeQuestionModal()">&times;</button>
+      
+      <h3>Ask a Question</h3>
+      <p class="modal-subtitle">We typically respond within 30 minutes</p>
+      
+      <textarea id="questionText" placeholder="Type your question here..." rows="4" style="width: 100%; padding: 14px; border-radius: 12px; border: 1px solid rgba(4,60,80,0.2); margin-bottom: 20px;"></textarea>
+      
+      <input type="text" id="questionerName" placeholder="Your Name" style="width: 100%; padding: 14px; border-radius: 12px; border: 1px solid rgba(4,60,80,0.2); margin-bottom: 20px;" />
+      
+      <button class="btn btn-primary" style="width: 100%;" onclick="submitQuestion()">
+        <i class="fab fa-whatsapp"></i> Send via WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER - Updated with correct links -->
+  <footer class="luxury-footer" id="contact">
+    <div class="footer-container">
+      <div class="footer-col brand">
+        <h2 class="footer-logo">NM</h2>
+        <p class="footer-tagline">
+          Redefining luxury with premium design, secure shopping and world-class experience.
+        </p>
+        <div class="trust-badges">
+          <span>🔐 Secure Checkout</span>
+          <span>✔ Verified Store</span>
+          <span>⭐ 4.9 Rating</span>
+          <span>🌿 Sustainable</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#collection">Shop</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="#">Returns & Refunds</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul style="list-style: none; padding: 0;">
+          <li>📍 Ahmedabad, India</li>
+          <li>📧 nikhil.p121232@gmail.com</li>
+          <li>📞 +91 97226 25839</li>
+        </ul>
+        <div class="social-icons">
+          <a href="https://www.instagram.com/_nm_0601/" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://twitter.com/YOUR_USERNAME" target="_blank"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.facebook.com/YOUR_USERNAME" target="_blank"><i class="fab fa-facebook"></i></a>
+          <a href="https://wa.me/919722625839" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 NM Store. All rights reserved.</p>
+      <p class="made">Designed with luxury & trust in India</p>
+    </div>
+  </footer>
+
+  <script>
+    // ============ PRODUCT PAGE FUNCTIONALITY ============
+
+    // Thumbnail image switcher
+    const mainImage = document.getElementById('mainImage');
+    const thumbnails = document.querySelectorAll('.thumbnail');
+
+    thumbnails.forEach(thumb => {
+      thumb.addEventListener('click', () => {
+        thumbnails.forEach(t => t.classList.remove('active'));
+        thumb.classList.add('active');
+        mainImage.src = thumb.dataset.full;
+      });
+    });
+
+    // Size selector
+    const sizeBtns = document.querySelectorAll('.size-btn');
+    let selectedSize = 'XS'; // Default
+
+    sizeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        sizeBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedSize = btn.textContent;
+      });
+    });
+
+    // ============ PAYMENT MODAL ============
+    
+    const paymentModal = document.getElementById('paymentModal');
+    const paymentMessage = document.getElementById('paymentMessage');
+    const upiQRView = document.getElementById('upiQRView');
+
+    function openPaymentModal() {
+      paymentModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePaymentModal() {
+      paymentModal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+      paymentMessage.style.display = 'none';
+      upiQRView.style.display = 'none';
+    }
+
+    function selectPaymentMethod(method) {
+      paymentMessage.style.display = 'block';
+      
+      if (method === 'UPI') {
+        upiQRView.style.display = 'block';
+        paymentMessage.style.display = 'none';
+      } else if (method === 'WhatsApp') {
+        const waText = `Hi! I want to buy Yozy Dress – Shibori Indigo (Size: ${selectedSize}). Please share payment details.`;
+        window.open(`https://wa.me/919722625839?text=${encodeURIComponent(waText)}`, '_blank');
+        paymentMessage.innerHTML = `✅ Redirecting to WhatsApp...<br><small>You'll receive payment confirmation shortly.</small>`;
+        upiQRView.style.display = 'none';
+      } else {
+        upiQRView.style.display = 'none';
+        paymentMessage.innerHTML = `✅ Selected: ${method}<br>Processing your payment securely...<br><small>Demo mode – In production, this would open Razorpay/Stripe.</small>`;
+        
+        // Simulate payment success
+        setTimeout(() => {
+          paymentMessage.innerHTML = `✅ Payment Successful!<br>Thank you for your order. You'll receive confirmation shortly.`;
+        }, 2000);
+      }
+    }
+
+    function backToPaymentOptions() {
+      upiQRView.style.display = 'none';
+      paymentMessage.style.display = 'none';
+    }
+
+    function confirmPayment() {
+      paymentMessage.style.display = 'block';
+      paymentMessage.innerHTML = `✅ Payment Confirmed!<br>Your order #NM${Date.now().toString().slice(-6)} has been placed.<br>Thank you for shopping with NM!`;
+      upiQRView.style.display = 'none';
+      
+      setTimeout(() => {
+        closePaymentModal();
+      }, 3000);
+    }
+
+    // ============ QUESTION MODAL ============
+    
+    const questionModal = document.getElementById('questionModal');
+
+    function openQuestionModal() {
+      questionModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeQuestionModal() {
+      questionModal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    function submitQuestion() {
+      const question = document.getElementById('questionText').value;
+      const name = document.getElementById('questionerName').value;
+      
+      if (!question || !name) {
+        alert('Please enter both your name and question.');
+        return;
+      }
+      
+      const waText = `Hi! I have a question about Yozy Dress – Shibori Indigo.\n\nName: ${name}\nQuestion: ${question}\n\nProduct URL: ${window.location.href}`;
+      window.open(`https://wa.me/919722625839?text=${encodeURIComponent(waText)}`, '_blank');
+      
+      closeQuestionModal();
+      document.getElementById('questionText').value = '';
+      document.getElementById('questionerName').value = '';
+    }
+
+    // ============ REVIEW SYSTEM ============
+    
+    const ratingStars = document.querySelectorAll('#ratingStars i');
+    let selectedRating = 0;
+
+    // Star rating hover & click
+    ratingStars.forEach(star => {
+      star.addEventListener('mouseover', () => {
+        const value = parseInt(star.dataset.value);
+        ratingStars.forEach((s, idx) => {
+          if (idx < value) s.classList.replace('far', 'fas');
+          else s.classList.replace('fas', 'far');
+        });
+      });
+
+      star.addEventListener('mouseout', () => {
+        ratingStars.forEach((s, idx) => {
+          if (idx < selectedRating) s.classList.replace('far', 'fas');
+          else s.classList.replace('fas', 'far');
+        });
+      });
+
+      star.addEventListener('click', () => {
+        selectedRating = parseInt(star.dataset.value);
+        ratingStars.forEach((s, idx) => {
+          if (idx < selectedRating) s.classList.replace('far', 'fas');
+          else s.classList.replace('fas', 'far');
+        });
+      });
+    });
+
+    // Submit review
+    const submitReviewBtn = document.getElementById('submitReview');
+    const reviewsList = document.getElementById('reviewsList');
+    const reviewText = document.getElementById('reviewText');
+    const reviewerName = document.getElementById('reviewerName');
+
+    submitReviewBtn.addEventListener('click', () => {
+      if (!selectedRating || !reviewText.value.trim() || !reviewerName.value.trim()) {
+        alert('Please select a rating, write a review, and add your name.');
+        return;
+      }
+
+      const newReview = document.createElement('div');
+      newReview.classList.add('review-item');
+      newReview.innerHTML = `
+        <div class="review-header">
+          <div class="stars small">
+            ${'<i class="fas fa-star"></i>'.repeat(selectedRating)}${'<i class="far fa-star"></i>'.repeat(5 - selectedRating)}
+          </div>
+          <span class="reviewer">${reviewerName.value.trim()}</span>
+        </div>
+        <p class="review-text">"${reviewText.value.trim()}"</p>
+        <span class="review-date">Just now • Pending moderation</span>
+      `;
+
+      reviewsList.insertBefore(newReview, reviewsList.firstChild);
+      reviewText.value = '';
+      reviewerName.value = '';
+      selectedRating = 0;
+      ratingStars.forEach(s => s.classList.replace('fas', 'far'));
+      alert('Thank you! Your review has been submitted and will appear after moderation.');
+    });
+
+    // ============ MODAL CLOSE HANDLERS ============
+    
+    // Close payment modal
+    document.getElementById('closeModal').addEventListener('click', closePaymentModal);
+
+    // Close modals when clicking outside
+    window.addEventListener('click', (event) => {
+      if (event.target === paymentModal) {
+        closePaymentModal();
+      }
+      if (event.target === questionModal) {
+        closeQuestionModal();
+      }
+    });
+
+    // Close modals with Escape key
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closePaymentModal();
+        closeQuestionModal();
+      }
+    });
+
+    // ============ FOOTER VISIBILITY ============
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      const footerCols = document.querySelectorAll('.footer-col');
+      footerCols.forEach(col => {
+        col.style.opacity = '1';
+        col.style.transform = 'none';
+      });
+    });
+
+    // Make functions global for onclick handlers
+    window.openPaymentModal = openPaymentModal;
+    window.closePaymentModal = closePaymentModal;
+    window.selectPaymentMethod = selectPaymentMethod;
+    window.backToPaymentOptions = backToPaymentOptions;
+    window.confirmPayment = confirmPayment;
+    window.openQuestionModal = openQuestionModal;
+    window.closeQuestionModal = closeQuestionModal;
+    window.submitQuestion = submitQuestion;
+  </script>
+
+</body>
+</html>
